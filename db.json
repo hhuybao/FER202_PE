@@ -1,0 +1,76 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123"
+    },
+    {
+      "id": 2,
+      "username": "user",
+      "password": "user123"
+    }
+  ],
+  "motorbikes": [
+    {
+      "id": 1,
+      "brand": "Honda",
+      "model": "Winner X",
+      "year": 2022,
+      "price": 1500,
+      "stock": 8,
+      "image": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400",
+      "description": "A sporty and efficient motorbike designed for urban commuting."
+    },
+    {
+      "id": 2,
+      "brand": "Yamaha",
+      "model": "Exciter 155",
+      "year": 2023,
+      "price": 1700,
+      "stock": 7,
+      "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400",
+      "description": "A performance-focused motorbike suitable for daily use and racing enthusiasts."
+    },
+    {
+      "id": 3,
+      "brand": "Suzuki",
+      "model": "Raider R150",
+      "year": 2021,
+      "price": 1400,
+      "stock": 7,
+      "image": "https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=400",
+      "description": "Reliable and affordable motorbike with great fuel efficiency."
+    },
+    {
+      "id": 4,
+      "brand": "Piaggio",
+      "model": "Liberty ABS",
+      "year": 2020,
+      "price": 1800,
+      "stock": 5,
+      "image": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=400",
+      "description": "Stylish scooter with advanced safety features and comfortable ride."
+    },
+    {
+      "id": 5,
+      "brand": "Honda",
+      "model": "SH Mode 125",
+      "year": 2023,
+      "price": 2000,
+      "stock": 8,
+      "image": "https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=400",
+      "description": "Premium scooter with modern design and excellent build quality."
+    },
+    {
+      "id": 6,
+      "brand": "Yamaha",
+      "model": "Janus",
+      "year": 2022,
+      "price": 1200,
+      "stock": 15,
+      "image": "https://images.unsplash.com/photo-1547549082-6bc09f2862fc?w=400",
+      "description": "Retro-styled scooter perfect for city riding."
+    }
+  ]
+}

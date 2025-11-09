@@ -1,70 +1,177 @@
-# Getting Started with Create React App
+# FER202-02 Motorbike Management Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive motorbike management application built with ReactJS, featuring user authentication, product catalog, shopping cart, and more.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### 1. User Authentication
+- Login form with username and password validation
+- Success modal upon successful login
+- Error alerts for invalid credentials
+- Cancel button to clear form
+- PropTypes validation for all props
 
-### `npm start`
+### 2. Motorbike List Page (`/motorbikes`)
+- Display all motorbikes with brand, model, year, price, stock, and images
+- Search functionality by model name
+- Sort by price (Low to High / High to Low)
+- Add to cart with automatic stock management
+- View details button for each motorbike
+- Success notification when items are added to cart
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 3. Motorbike Details Page (`/view/:id`)
+- Detailed view of individual motorbike
+- Display full information including description
+- 404 Not Found page for invalid motorbike IDs
+- Navigation back to list
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 4. Shopping Cart Page (`/cart`)
+- Display all cart items with quantity and subtotal
+- Update quantity for each item
+- Remove items from cart (restores stock)
+- Calculate and display total amount
+- Responsive table layout
 
-### `npm test`
+## Technologies Used
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **React 19** - Frontend framework
+- **React Router DOM** - Client-side routing
+- **React Bootstrap** - UI component library
+- **Bootstrap 5** - Styling framework
+- **Axios** - HTTP client
+- **JSON Server** - Mock REST API
+- **PropTypes** - Runtime type checking
+- **React Hooks** - useState, useEffect, useReducer, useContext
 
-### `npm run build`
+## State Management
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **useReducer** for cart state management
+- **useReducer** for bike list management
+- **useContext** for global state access
+- Context Provider wraps entire application
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Install dependencies:
+```bash
+npm install
+```
 
-### `npm run eject`
+2. The following packages are already configured:
+   - axios
+   - react-router-dom
+   - react-bootstrap
+   - bootstrap
+   - prop-types
+   - json-server (dev dependency)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Running the Application
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Start JSON Server (Terminal 1)
+```bash
+npm run server
+```
+This will start the JSON Server on `http://localhost:3001`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Start React Application (Terminal 2)
+```bash
+npm start
+```
+This will start the React app on `http://localhost:3000` (or another port if 3000 is busy)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Login Credentials
 
-## Learn More
+Use the following credentials to login:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Username:** admin
+- **Password:** admin123
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+OR
 
-### Code Splitting
+- **Username:** user
+- **Password:** user123
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## API Endpoints
 
-### Analyzing the Bundle Size
+The JSON Server provides the following endpoints:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- `GET /users` - Get all users
+- `GET /motorbikes` - Get all motorbikes
+- `GET /motorbikes/:id` - Get specific motorbike
+- `PATCH /motorbikes/:id` - Update motorbike (stock)
 
-### Making a Progressive Web App
+## Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```
+fer202-02/
+├── public/
+├── src/
+│   ├── api/
+│   │   └── api.js              # API service functions
+│   ├── components/
+│   │   └── Login.js            # Login component with PropTypes
+│   ├── context/
+│   │   └── BikeContext.js      # Global context with useReducer
+│   ├── pages/
+│   │   ├── MotorbikeList.js    # Main listing page
+│   │   ├── MotorbikeDetails.js # Detail view page
+│   │   └── Cart.js             # Shopping cart page
+│   ├── reducers/
+│   │   ├── bikeReducer.js      # Bike state reducer
+│   │   └── cartReducer.js      # Cart state reducer
+│   ├── App.js                  # Main app with routing
+│   └── index.js
+├── db.json                     # JSON Server database
+└── package.json
+```
 
-### Advanced Configuration
+## Features Implementation Checklist
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+✅ ReactJS Application (fer202-02)
+✅ JSON Server configuration with db.json
+✅ Login form with validation and PropTypes
+✅ Modal on successful login
+✅ React Router with routes (/motorbikes, /view/:id, /cart)
+✅ Motorbike list display
+✅ Search by model name
+✅ Sort by price
+✅ Add to cart functionality
+✅ Stock management (decreases on add to cart)
+✅ View details page with route parameter
+✅ 404 Not Found page for invalid IDs
+✅ Cart page with quantity update
+✅ Remove from cart (restores stock)
+✅ Total calculation
+✅ React Bootstrap responsive design
+✅ PropTypes validation throughout
+✅ Axios for API calls
+✅ useReducer and useContext for state management
 
-### Deployment
+## Responsive Design
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The application is fully responsive and works on:
+- Desktop devices
+- Tablets
+- Mobile phones
 
-### `npm run build` fails to minify
+All components use React Bootstrap for responsive layouts.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Notes
+
+- The application uses protected routes - users must login to access motorbike pages
+- Stock is automatically managed when adding/removing items from cart
+- All API calls are handled with proper error handling
+- PropTypes ensure type safety throughout the application
+- Context API provides global state access without prop drilling
+
+## Submission
+
+When submitting, ensure you:
+1. Delete the `node_modules` folder
+2. Include all source code
+3. Include screenshots of all features in a Word document named "fer202"
+4. Compress to "fptu_fer202.zip"
+
+## Author
+
+FER202 - SU25 Practical Examination 02
